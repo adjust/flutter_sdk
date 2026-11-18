@@ -10,13 +10,13 @@ let package = Package(
     .library(name: "adjust-sdk-google-odm", targets: ["adjust_sdk_google_odm"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.8.1"),
+    .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.8.2"),
   ],
   targets: [
     .target(
       name: "adjust_sdk_google_odm",
       dependencies: [
-        .product(name: "AdjustGoogleOdm", package: "ios_sdk"),
+        .product(name: "AdjustGoogleOdmPlugin", package: "ios_sdk"),
       ],
       path: "Sources",
       sources: ["spm"]

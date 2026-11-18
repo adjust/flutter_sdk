@@ -14,5 +14,5 @@ Pod::Spec.new do |s|
   s.ios.deployment_target = '12.0'
 
   s.dependency 'Flutter'
-  s.dependency 'Adjust', '5.8.1'
+  s.dependency 'Adjust', '5.8.2'
 end
