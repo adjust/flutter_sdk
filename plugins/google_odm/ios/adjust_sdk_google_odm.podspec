@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name                  = 'adjust_sdk_google_odm'
-  s.version               = '5.8.1'
+  s.version               = '5.8.2'
   s.summary               = 'Adjust Google On-Device Conversion Measurement plugin for Flutter'
   s.description           = <<-DESC
                             Adjust Google On-Device Conversion Measurement plugin for Flutter.

@@ -1,3 +1,13 @@
+### Version 5.8.2 (19th November 2026)
+#### Added
+- Added opt-in Google On-Device Measurement support for iOS Swift Package Manager integrations.
+
+#### Native SDKs
+- **iOS:** [v5.8.2](https://github.com/adjust/ios_sdk/tree/v5.8.2)
+- **Android:** [v5.8.1](https://github.com/adjust/android_sdk/tree/v5.8.1)
+
+---
+
 ### Version 5.8.1 (2nd November 2026)
 #### Changed
 - Updated the Adjust Signature library version to 5.8.0.
