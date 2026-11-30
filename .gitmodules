@@ -4,3 +4,6 @@
 [submodule "ext/ios/sdk"]
 	path = ext/ios/sdk
 	url = https://github.com/adjust/ios_sdk.git
+[submodule "ext/scripts"]
+	path = ext/scripts
+	url = https://github.com/adjust/sdk_scripts.git
