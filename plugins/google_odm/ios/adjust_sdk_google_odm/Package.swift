@@ -19,7 +19,10 @@ let package = Package(
         .product(name: "AdjustGoogleOdmPlugin", package: "ios_sdk"),
       ],
       path: "Sources",
-      sources: ["spm"]
+      sources: ["spm"],
+      linkerSettings: [
+        .unsafeFlags(["-ObjC"]),
+      ]
     ),
   ]
 )

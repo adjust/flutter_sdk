@@ -14,5 +14,4 @@ Pod::Spec.new do |s|
 
   s.dependency 'Flutter'
   s.dependency 'Adjust/AdjustGoogleOdmPlugin', '5.8.2'
-  s.dependency 'GoogleAdsOnDeviceConversion', '3.0.0'
 end
