@@ -35,7 +35,6 @@ android {
     lintOptions {
         disable 'InvalidPackage'
     }
-    namespace 'com.adjust.examples'
 }
 
 dependencies {
