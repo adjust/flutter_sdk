@@ -1,5 +1,5 @@
 Pod::Spec.new do |s|
-  s.name                  = 'adjust_sdk_google_odm'
+  s.name                  = 'adjust_sdk_odm'
   s.version               = '5.8.2'
   s.summary               = 'Adjust Google On-Device Conversion Measurement plugin for Flutter'
   s.description           = <<-DESC
@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.license               = { :type => 'MIT' }
   s.author                = { 'Adjust' => 'sdk@adjust.com' }
   s.source                = { :path => '.' }
-  s.source_files          = 'adjust_sdk_google_odm/Sources/adjust_sdk_google_odm/**/*'
+  s.source_files          = 'adjust_sdk_odm/Sources/adjust_sdk_odm/**/*'
   s.ios.deployment_target = '12.0'
 
   s.dependency 'Flutter'

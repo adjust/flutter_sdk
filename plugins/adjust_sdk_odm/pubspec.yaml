@@ -1,4 +1,4 @@
-name: adjust_sdk_google_odm
+name: adjust_sdk_odm
 description: Adjust Google On-Device Conversion Measurement plugin for Flutter.
 homepage: https://github.com/adjust/flutter_sdk
 version: 5.8.2
