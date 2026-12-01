@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   adjust_sdk:
     path: ../
+  adjust_sdk_google_odm:
+    path: ../plugins/odm
 
 dependency_overrides:
   characters: ^1.4.1

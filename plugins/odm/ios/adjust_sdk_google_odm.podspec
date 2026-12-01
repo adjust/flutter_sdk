@@ -9,7 +9,7 @@ Pod::Spec.new do |s|
   s.license               = { :type => 'MIT' }
   s.author                = { 'Adjust' => 'sdk@adjust.com' }
   s.source                = { :path => '.' }
-  s.source_files          = 'adjust_sdk_google_odm/Sources/cocoapods/**/*'
+  s.source_files          = 'adjust_sdk_google_odm/Sources/adjust_sdk_google_odm/**/*'
   s.ios.deployment_target = '12.0'
 
   s.dependency 'Flutter'

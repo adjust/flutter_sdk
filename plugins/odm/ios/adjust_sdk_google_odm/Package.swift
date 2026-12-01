@@ -18,8 +18,8 @@ let package = Package(
       dependencies: [
         .product(name: "AdjustGoogleOdmPlugin", package: "ios_sdk"),
       ],
-      path: "Sources",
-      sources: ["spm"],
+      path: "Sources/adjust_sdk_google_odm",
+      publicHeadersPath: "include",
       linkerSettings: [
         .unsafeFlags(["-ObjC"]),
       ]
