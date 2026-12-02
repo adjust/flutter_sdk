@@ -12,7 +12,7 @@ dependencies:
   adjust_sdk:
     path: ../../
   adjust_sdk_odm:
-    path: ../../plugins/adjust_sdk_odm
+    path: ../../plugins/odm
   test_lib:
     path: ../
 
