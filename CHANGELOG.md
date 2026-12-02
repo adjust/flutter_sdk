@@ -1,4 +1,4 @@
-### Version 5.8.2 (1st December 2026)
+### Version 5.8.2 (2nd December 2026)
 #### Added
 - Added the `adjust_sdk_odm` package, which adds Google On-Device Measurement (ODM) support on iOS, with either Swift Package Manager or CocoaPods. To use it, add it to your app next to the `adjust_sdk` package:
   ```
