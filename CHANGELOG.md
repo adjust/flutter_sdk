@@ -1,16 +1,16 @@
-### Version 5.8.2 (2nd December 2026)
+### Version 5.8.2 (3rd December 2026)
 #### Added
-- Added the `adjust_sdk_odm` package, which adds Google On-Device Measurement (ODM) support on iOS, with either Swift Package Manager or CocoaPods. To use it, add it to your app next to the `adjust_sdk` package:
+- Added the `adjust_sdk_odm` plugin, which adds Google On-Device Measurement (ODM) support on iOS, with either Swift Package Manager or CocoaPods. To use it, add it to your app next to the `adjust_sdk` package:
   ```
   flutter pub add adjust_sdk_odm
   ```
   Both packages must always be on the same version.
-  The package does not include Google's `GoogleAdsOnDeviceConversion` SDK. If your app already includes it (for example, through the `firebase_analytics` package), you don't need to add it. Otherwise, add the following to the `Runner` target in your `ios/Podfile`:
+  The plugin does not include Google's `GoogleAdsOnDeviceConversion` SDK. If your app already includes it (for example, through the `firebase_analytics` package), you don't need to add it. Otherwise, add the following to the `Runner` target in your `ios/Podfile`:
   ```ruby
   pod 'GoogleAdsOnDeviceConversion', '3.0.0'
   ```
   If your app does not use CocoaPods, add the [Google Ads On-Device Conversion iOS SDK](https://github.com/googleads/google-ads-on-device-conversion-ios-sdk) to the `Runner` target as a Swift package in Xcode instead.
-  If your `ios/Podfile` has the `pod 'Adjust/AdjustGoogleOdm'` line, remove it and use this package instead. Keeping that line breaks the iOS build when Flutter uses Swift Package Manager.
+  If your `ios/Podfile` has the `pod 'Adjust/AdjustGoogleOdm'` line, remove it and use this plugin instead. Keeping that line breaks the iOS build when Flutter uses Swift Package Manager.
 
 #### Native SDKs
 - **iOS:** [v5.8.2](https://github.com/adjust/ios_sdk/tree/v5.8.2)
