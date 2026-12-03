@@ -3,7 +3,9 @@ test/
 
 # Exclude external SDK submodules and scripts directory
 ext/
-scripts/
+
+# Exclude separately published plugins
+plugins/
 
 # Exclude build artifacts and development files
 **/build/
@@ -19,3 +21,12 @@ scripts/
 **/example/android/local.properties
 **/*.iml
 **/.DS_Store 
+
+# Exclude generated example app files
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/ephemeral/
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/xcuserdata/
+**/xcshareddata/swiftpm/
