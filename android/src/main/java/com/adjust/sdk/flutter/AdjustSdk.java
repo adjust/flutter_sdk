@@ -45,6 +45,7 @@ import com.adjust.sdk.OnLastDeeplinkReadListener;
 import com.adjust.sdk.OnDeeplinkResolvedListener;
 import com.adjust.sdk.OnIsEnabledListener;
 import com.adjust.sdk.OnAdidReadListener;
+import com.adjust.sdk.OnExternalUserIdReadListener;
 import com.adjust.sdk.OnAmazonAdIdReadListener;
 import com.adjust.sdk.OnAttributionReadListener;
 import com.adjust.sdk.OnSdkVersionReadListener;
@@ -256,6 +257,15 @@ public class AdjustSdk implements FlutterPlugin, MethodCallHandler, ActivityAwar
                 break;
             case "setExternalDeviceIdInDelay":
                 setExternalDeviceIdInDelay(call, result);
+                break;
+            case "setExternalUserId":
+                setExternalUserId(call, result);
+                break;
+            case "getExternalUserId":
+                getExternalUserId(result);
+                break;
+            case "removeExternalUserId":
+                removeExternalUserId(result);
                 break;
             case "isEnabled":
                 isEnabled(result);
@@ -1191,6 +1201,30 @@ public class AdjustSdk implements FlutterPlugin, MethodCallHandler, ActivityAwar
             externalDeviceId = externalDeviceMap.get("externalDeviceId").toString();
         }
         Adjust.setExternalDeviceIdInDelay(externalDeviceId);
+        result.success(null);
+    }
+
+    private void setExternalUserId(final MethodCall call, final Result result) {
+        Map externalUserIdMap = (Map) call.arguments;
+        String externalUserId = null;
+        if (externalUserIdMap != null && externalUserIdMap.get("externalUserId") != null) {
+            externalUserId = externalUserIdMap.get("externalUserId").toString();
+        }
+        Adjust.setExternalUserId(externalUserId, applicationContext);
+        result.success(null);
+    }
+
+    private void getExternalUserId(final Result result) {
+        Adjust.getExternalUserId(applicationContext, new OnExternalUserIdReadListener() {
+            @Override
+            public void onExternalUserIdRead(String externalUserId) {
+                result.success(externalUserId);
+            }
+        });
+    }
+
+    private void removeExternalUserId(final Result result) {
+        Adjust.removeExternalUserId(applicationContext);
         result.success(null);
     }
 

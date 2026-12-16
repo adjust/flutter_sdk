@@ -266,6 +266,19 @@ class Adjust {
     _channel.invokeMethod('setExternalDeviceIdInDelay',{'externalDeviceId': externalDeviceId});
   }
 
+  static void setExternalUserId(String externalUserId) {
+    _channel.invokeMethod('setExternalUserId', {'externalUserId': externalUserId});
+  }
+
+  static Future<String?> getExternalUserId() async {
+    final String? externalUserId = await _channel.invokeMethod('getExternalUserId');
+    return externalUserId;
+  }
+
+  static void removeExternalUserId() {
+    _channel.invokeMethod('removeExternalUserId');
+  }
+
   static Future<bool> isEnabled() async {
     final bool isEnabled = await _channel.invokeMethod('isEnabled');
     return isEnabled;
