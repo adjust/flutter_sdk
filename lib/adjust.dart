@@ -30,7 +30,7 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart';
 
 class Adjust {
-  static const String _sdkPrefix = 'flutter5.8.2';
+  static const String _sdkPrefix = 'flutter5.9.0';
   static const MethodChannel _channel =
       const MethodChannel('com.adjust.sdk/api');
   static const String _attributionCallbackName = 'adj-attribution-changed';
@@ -264,6 +264,19 @@ class Adjust {
 
   static void setExternalDeviceIdInDelay(String externalDeviceId) {
     _channel.invokeMethod('setExternalDeviceIdInDelay',{'externalDeviceId': externalDeviceId});
+  }
+
+  static void setExternalUserId(String externalUserId) {
+    _channel.invokeMethod('setExternalUserId', {'externalUserId': externalUserId});
+  }
+
+  static Future<String?> getExternalUserId() async {
+    final String? externalUserId = await _channel.invokeMethod('getExternalUserId');
+    return externalUserId;
+  }
+
+  static void removeExternalUserId() {
+    _channel.invokeMethod('removeExternalUserId');
   }
 
   static Future<bool> isEnabled() async {

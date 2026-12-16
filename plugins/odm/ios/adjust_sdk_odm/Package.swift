@@ -10,7 +10,7 @@ let package = Package(
     .library(name: "adjust-sdk-odm", targets: ["adjust_sdk_odm"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.8.2"),
+    .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.9.0"),
   ],
   targets: [
     .target(

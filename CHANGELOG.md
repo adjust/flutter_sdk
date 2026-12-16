@@ -1,3 +1,19 @@
+### Version 5.9.0 (16th December 2026)
+#### Added
+- Added support for external user ID, a custom value that you can assign to a user. You can set, read and remove it by calling the `setExternalUserId`, `getExternalUserId` and `removeExternalUserId` methods of the `Adjust` API.
+
+#### Changed
+- CocoaPods trunk is read-only since 2nd December 2026, so the Adjust iOS SDK `5.9.0` is not published there. If Flutter uses Swift Package Manager for your iOS app (the default in recent Flutter versions), nothing changes for you. If Swift Package Manager is disabled for your app, add the following to the `Runner` target in your `ios/Podfile` and run `pod install`:
+  ```ruby
+  pod 'Adjust', :git => 'https://github.com/adjust/ios_sdk.git', :tag => 'v5.9.0'
+  ```
+
+#### Native SDKs
+- **iOS:** [v5.9.0](https://github.com/adjust/ios_sdk/tree/v5.9.0)
+- **Android:** [v5.9.0](https://github.com/adjust/android_sdk/tree/v5.9.0)
+
+---
+
 ### Version 5.8.2 (3rd December 2026)
 #### Added
 - Added the `adjust_sdk_odm` plugin, which adds Google On-Device Measurement (ODM) support on iOS, with either Swift Package Manager or CocoaPods. To use it, add it to your app next to the `adjust_sdk` package:

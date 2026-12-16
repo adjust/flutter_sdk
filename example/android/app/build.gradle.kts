@@ -43,5 +43,5 @@ flutter {
 }
 
 dependencies {
-    implementation("com.adjust.sdk:adjust-android-google-lvl:5.8.1")
+    implementation("com.adjust.sdk:adjust-android-google-lvl:5.9.0")
 }

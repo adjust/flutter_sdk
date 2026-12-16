@@ -53,6 +53,7 @@ class _TestHomePageState extends State<TestHomePage> {
   String? _overwriteUrl;
   late String _controlUrl;
   late CommandExecutor _commandExecutor;
+  String _status = 'Connecting to the test server...';
 
   @override
   void initState() {
@@ -75,6 +76,30 @@ class _TestHomePageState extends State<TestHomePage> {
     // initialize test library with command handler
     TestLib.setExecuteCommandHalder(_handleTestCommand);
     TestLib.init(_overwriteUrl!, _controlUrl);
+
+    _startTestSessionWhenServerAnswers();
+  }
+
+  /// the test session starts by itself as soon as the test server answers
+  /// on iOS the first connection attempt brings up the Local Network prompt, so the app retries until it goes through
+  Future<void> _startTestSessionWhenServerAnswers() async {
+    final int port = int.parse(Platform.isAndroid ? _androidPort : _iosPort);
+    while (true) {
+      try {
+        final Socket socket = await Socket.connect(_defaultAddress, port, timeout: const Duration(seconds: 2));
+        socket.destroy();
+        break;
+      } catch (_) {
+        await Future.delayed(const Duration(seconds: 1));
+      }
+    }
+
+    if (mounted) {
+      setState(() {
+        _status = 'Test session is running';
+      });
+    }
+    _startTestSession();
   }
 
   /// handle incoming test commands
@@ -152,7 +177,7 @@ class _TestHomePageState extends State<TestHomePage> {
                  ),
                  const SizedBox(height: 8),
                  Text(
-                   'Tap the button below to start testing\nthe Adjust SDK functionality',
+                   _status,
                    textAlign: TextAlign.center,
                    style: TextStyle(
                      fontSize: 16,
@@ -160,52 +185,13 @@ class _TestHomePageState extends State<TestHomePage> {
                      height: 1.4,
                    ),
                  ),
-                 const SizedBox(height: 48),
-                 
-                 // main action button
-                 _buildStartButton(),
-                 
-                 const SizedBox(height: 24),
-                 
+                 const SizedBox(height: 40),
+
                  // connection info
                  _buildConnectionInfo(),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  /// build the main start test session button
-  Widget _buildStartButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: ElevatedButton(
-        onPressed: _startTestSession,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          foregroundColor: _adjustNavy,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-          ),
-          elevation: 8,
-          shadowColor: Colors.black.withOpacity(0.3),
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.play_arrow_rounded, size: 24),
-            SizedBox(width: 8),
-            Text(
-              'Start Test Session',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
         ),
       ),
     );

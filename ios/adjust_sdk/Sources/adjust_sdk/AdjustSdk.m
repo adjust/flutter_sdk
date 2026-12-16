@@ -192,6 +192,13 @@ continueUserActivity:(NSUserActivity *)userActivity API_AVAILABLE(ios(13.0)) {
         [self disablePlayStoreKidsComplianceInDelay:call withResult:result];
     }  else if ([@"setExternalDeviceIdInDelay" isEqualToString:call.method ]){
         [self setExternalDeviceIdInDelay:call withResult:result];
+    } else if ([@"setExternalUserId" isEqualToString:call.method]) {
+        [self setExternalUserId:call withResult:result];
+    } else if ([@"getExternalUserId" isEqualToString:call.method]) {
+        [self getExternalUserId:call withResult:result];
+    } else if ([@"removeExternalUserId" isEqualToString:call.method]) {
+        [Adjust removeExternalUserId];
+        result(nil);
     } else if ([@"addGlobalCallbackParameter" isEqualToString:call.method]) {
         NSString *key = call.arguments[@"key"];
         NSString *value = call.arguments[@"value"];
@@ -770,6 +777,20 @@ continueUserActivity:(NSUserActivity *)userActivity API_AVAILABLE(ios(13.0)) {
         [Adjust setExternalDeviceIdInDelay:externalDeviceId];
     }
     result(nil);
+}
+
+- (void)setExternalUserId:(FlutterMethodCall *)call withResult:(FlutterResult)result {
+    NSString *externalUserId = call.arguments[@"externalUserId"];
+    if ([self isFieldValid:externalUserId]) {
+        [Adjust setExternalUserId:externalUserId];
+    }
+    result(nil);
+}
+
+- (void)getExternalUserId:(FlutterMethodCall *)call withResult:(FlutterResult)result {
+    [Adjust externalUserIdWithCompletionHandler:^(NSString * _Nullable externalUserId) {
+        result(externalUserId);
+    }];
 }
 
 - (void)getAttribution:(FlutterMethodCall *)call withResult:(FlutterResult)result {

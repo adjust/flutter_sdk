@@ -145,6 +145,15 @@ class CommandExecutor {
       case 'externalDeviceIdInDelay':
         _externalDeviceIdInDelay();
         break;
+      case 'setExternalUserId':
+        _setExternalUserId();
+        break;
+      case 'removeExternalUserId':
+        _removeExternalUserId();
+        break;
+      case 'externalUserIdGetter':
+        _externalUserIdGetter();
+        break;
       case 'processDeeplink':
         _processDeeplink();
         break;
@@ -1141,6 +1150,38 @@ class CommandExecutor {
   void _externalDeviceIdInDelay(){
     String externalDeviceId = _command.getFirstParameterValue("externalDeviceId")!;
     Adjust.setExternalDeviceIdInDelay(externalDeviceId);
+  }
+
+  void _setExternalUserId() {
+    // the Dart API takes a string only, so a command that has no value has nothing to call it with
+    String? externalUserId = _command.getFirstParameterValue('externalUserId');
+    if (externalUserId == null) {
+      return;
+    }
+    Adjust.setExternalUserId(externalUserId);
+  }
+
+  void _removeExternalUserId() {
+    Adjust.removeExternalUserId();
+  }
+
+  void _externalUserIdGetter() {
+    var testCallbackId = _command.getFirstParameterValue('testCallbackId');
+    String? localExtraPath = _extraPath;
+
+    Adjust.getExternalUserId().then((externalUserId) {
+      if (externalUserId != null) {
+        TestLib.addInfoToSend('external_user_id', externalUserId);
+      } else {
+        if (Platform.isIOS) {
+          TestLib.addInfoToSend('external_user_id', 'nil');
+        } else if (Platform.isAndroid) {
+          TestLib.addInfoToSend('external_user_id', 'null');
+        }
+      }
+      TestLib.addInfoToSend('test_callback_id', testCallbackId);
+      TestLib.sendInfoToServer(localExtraPath);
+    });
   }
 
   void _processDeeplink() {
